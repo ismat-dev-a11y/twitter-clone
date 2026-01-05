@@ -20,8 +20,22 @@ class TweetMediaSerializers(serializers.ModelSerializer):
     def validate(self, attrs):
         media_file = attrs.get('file')
         media_type = attrs.get('media_type')
-        if media_type == 'image' and not str(media_file).lower().endswith(('.jpg', '.png', '.jpeg')):
-            raise serializers.ValidationError("Image type fayl .jpg/.png/.jpeg bo'lishi kerak")
+        if not media_file:
+            raise serializers.ValidationError("Fayl majburiy")
+        file_name = media_file.name.lower()
+        if media_type == 'image':
+            if not file_name.endswith(('.jpg', '.jpeg', '.png')):
+                raise serializers.ValidationError(
+                    "Ruxsat etilgan image: jpg, jpeg, png"
+                )
+        elif media_type == 'video':
+            if not file_name.endswith(('.mp4', '.mov', '.avi')):
+                raise serializers.ValidationError(
+                    "Ruxsat etilgan video: mp4, mov, avi"
+                )
+        else:
+            raise serializers.ValidationError("Media type noto'g'ri")
+
         return attrs
 
 class LikeSerializers(serializers.ModelSerializer):

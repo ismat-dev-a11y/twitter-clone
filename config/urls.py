@@ -10,5 +10,10 @@ urlpatterns = [
     path("graphql", csrf_exempt(GraphQLView.as_view(graphiql=True))),
     path('users/', include('apps.accounts.urls')),
     path('tweet/', include('apps.tweets.urls')),
+    path('comments/', include('apps.comments.urls')),
+    path('messaging/', include('apps.messaging.urls')),
+    path('notifications/', include('apps.notifications.urls')),
+
+
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

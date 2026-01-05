@@ -35,12 +35,12 @@ class CustomUserLogin(graphene.Mutation):
     class Arguments:
         username = graphene.String(required=True)
         password = graphene.String(required=True)
-    user_detail = graphene.Field(CustomUserType)
+    users_info = graphene.Field(CustomUserType)
     def mutate(root, info, username, password):
         user = authenticate(username=username, password=password)
         if not user:
             raise Exception('Invalid username or password')
-        return CustomUserLogin(user_detail=user)
+        return CustomUserLogin(users_info=user)
 # log out
 class LogoutUser(graphene.Mutation):
     success = graphene.Boolean()
@@ -52,7 +52,7 @@ class LogoutUser(graphene.Mutation):
         return LogoutUser(success=False)
     
         
-class Mutation(graphene.ObjectType):
+class CustomUsersMutation(graphene.ObjectType):
     register_user = CustomUserRegister.Field()
     login_user = CustomUserLogin.Field()    
     logout_user = LogoutUser.Field()

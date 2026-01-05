@@ -14,5 +14,6 @@ urlpatterns = [
     path('login/', LoginView.as_view()),
     path('users/', UserProfileView.as_view()),
     path('exit/', LogoutView.as_view()),
+    path('usersss/', UserProfileView.as_view())
 
 ]

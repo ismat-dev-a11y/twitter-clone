@@ -10,5 +10,7 @@ urlpatterns = [
     path('update/delete/<int:pk>/', TweeRetrieveUpdateDestroyAPIView.as_view()),
     # tweed media
     path('', include(router.urls)),
-    path('update/delete/<int:pk>/', TweetMediaUpdateDelete.as_view())
+    path('update/delete/<int:pk>/', TweetMediaUpdateDelete.as_view()),
+    path('like/toggle/<int:tweet_id>/', LikeCreateView.as_view()),
+    
 ]
